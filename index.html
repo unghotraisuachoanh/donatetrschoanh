@@ -1,155 +1,35 @@
 <!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffdce8">
-  <title>Ủng hộ trà sữa cho Ánh</title>
-  <style>
-    * { box-sizing: border-box; }
-    html, body { width: 100%; min-height: 100%; margin: 0; }
-    body {
-      min-height: 100vh;
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-      font-family: "Trebuchet MS", "Arial Rounded MT Bold", Arial, sans-serif;
-      background: linear-gradient(135deg, #ffe8f0 0%, #ffd5e5 48%, #ffc6dc 100%);
-      color: #b83268;
-    }
-    .scene {
-      position: relative;
-      isolation: isolate;
-      width: 100%;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 28px 18px;
-    }
-    .heart {
-      position: absolute;
-      z-index: -1;
-      bottom: -12vh;
-      color: rgba(255,255,255,.72);
-      font-size: clamp(18px, 3vw, 38px);
-      pointer-events: none;
-      animation: floatUp linear infinite;
-      filter: drop-shadow(0 3px 5px rgba(214, 91, 139, .12));
-    }
-    @keyframes floatUp {
-      0% { transform: translate3d(0, 0, 0) rotate(-12deg) scale(.8); opacity: 0; }
-      12% { opacity: .85; }
-      50% { transform: translate3d(22px, -55vh, 0) rotate(12deg) scale(1.08); }
-      88% { opacity: .7; }
-      100% { transform: translate3d(-16px, -115vh, 0) rotate(-8deg) scale(.9); opacity: 0; }
-    }
-    .content {
-      position: relative;
-      width: min(760px, 100%);
-      text-align: center;
-      padding: clamp(30px, 7vw, 68px) 18px;
-    }
-    h1 {
-      margin: 0 0 clamp(46px, 9vh, 82px);
-      color: #c33170;
-      font-size: clamp(2.15rem, 7vw, 4.6rem);
-      line-height: 1.12;
-      font-weight: 900;
-      letter-spacing: -.045em;
-      text-shadow: 0 4px 0 rgba(255,255,255,.75), 0 9px 22px rgba(179, 54, 107, .12);
-    }
-    .link-wrap {
-      position: relative;
-      display: inline-block;
-      max-width: 100%;
-      padding: 18px 20px;
-    }
-    .form-link {
-      position: relative;
-      z-index: 2;
-      display: inline-block;
-      max-width: min(100%, 520px);
-      padding: 17px clamp(18px, 4vw, 34px);
-      border: 3px solid #fff;
-      border-radius: 999px;
-      background: #fff8fb;
-      color: #c33170;
-      font-size: clamp(.95rem, 3.1vw, 1.22rem);
-      font-weight: 800;
-      text-decoration: none;
-      overflow-wrap: anywhere;
-      box-shadow: 0 9px 0 #f3a9c7, 0 15px 28px rgba(173, 58, 108, .18);
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-    .form-link:hover, .form-link:focus-visible {
-      transform: translateY(-4px) scale(1.025);
-      box-shadow: 0 13px 0 #f3a9c7, 0 20px 32px rgba(173, 58, 108, .2);
-      outline: none;
-    }
-    .arrow {
-      position: absolute;
-      z-index: 1;
-      color: #ed6b9f;
-      font-size: clamp(30px, 5vw, 48px);
-      line-height: 1;
-      text-shadow: 0 3px 0 rgba(255,255,255,.9);
-      animation: point 1.35s ease-in-out infinite;
-      user-select: none;
-    }
-    .a1 { left: -28px; top: -22px; transform: rotate(35deg); }
-    .a2 { right: -28px; top: -22px; transform: rotate(145deg); animation-delay: .18s; }
-    .a3 { left: -30px; bottom: -20px; transform: rotate(-35deg); animation-delay: .36s; }
-    .a4 { right: -30px; bottom: -20px; transform: rotate(-145deg); animation-delay: .54s; }
-    .a5 { left: 50%; top: -54px; transform: translateX(-50%) rotate(90deg); animation-delay: .27s; }
-    .a6 { left: 50%; bottom: -54px; transform: translateX(-50%) rotate(-90deg); animation-delay: .45s; }
-    @keyframes point {
-      0%, 100% { translate: 0 0; scale: 1; }
-      50% { translate: 0 7px; scale: 1.12; }
-    }
-    @media (max-width: 480px) {
-      .content { padding-inline: 4px; }
-      h1 { margin-bottom: 56px; }
-      .link-wrap { padding: 18px 12px; }
-      .a1 { left: -3px; }
-      .a2 { right: -3px; }
-      .a3 { left: -3px; }
-      .a4 { right: -3px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
-    }
-  </style>
-</head>
-<body>
-  <main class="scene" aria-label="Ủng hộ trà sữa cho Ánh">
-    <div class="content">
-      <h1>Ủng hộ trà sữa<br>cho Ánh</h1>
-      <div class="link-wrap">
-        <span class="arrow a1" aria-hidden="true">➜</span>
-        <span class="arrow a2" aria-hidden="true">➜</span>
-        <span class="arrow a3" aria-hidden="true">➜</span>
-        <span class="arrow a4" aria-hidden="true">➜</span>
-        <span class="arrow a5" aria-hidden="true">➜</span>
-        <span class="arrow a6" aria-hidden="true">➜</span>
-        <a class="form-link" href="https://forms.gle/GncdCStmjz8ZSwNE8" target="_blank" rel="noopener noreferrer">
-          https://forms.gle/GncdCStmjz8ZSwNE8
-        </a>
-      </div>
-    </div>
-  </main>
-  <script>
-    const scene = document.querySelector('.scene');
-    const symbols = ['♥', '♡', '❤'];
-    for (let i = 0; i < 30; i++) {
-      const heart = document.createElement('span');
-      heart.className = 'heart';
-      heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-      heart.style.left = `${Math.random() * 100}%`;
-      heart.style.animationDuration = `${9 + Math.random() * 12}s`;
-      heart.style.animationDelay = `${-Math.random() * 20}s`;
-      heart.style.fontSize = `${16 + Math.random() * 28}px`;
-      scene.appendChild(heart);
-    }
-  </script>
-</body>
-</html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffd8e8"><title>Ủng hộ trà sữa cho Ánh</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:"Trebuchet MS",Arial,sans-serif}
+body{min-height:100vh;overflow:hidden;background:radial-gradient(ellipse at 18% 18%,#fff9 0,transparent 32%),radial-gradient(ellipse at 82% 78%,#fff7 0,transparent 34%),linear-gradient(135deg,#ffeaf2,#ffd8e8 48%,#ffc8df);color:#bd3472}
+.scene{position:relative;isolation:isolate;min-height:100vh;display:grid;place-items:center;padding:24px 16px}
+.content{position:relative;z-index:2;width:min(760px,100%);text-align:center;padding:clamp(24px,6vw,58px) 10px}
+h1{margin:0 0 clamp(48px,9vh,78px);font-size:clamp(2.35rem,8vw,5rem);line-height:1.08;letter-spacing:-.055em;font-weight:900;color:#c33372;text-shadow:0 4px #fffd,0 10px 24px #a830671f}
+.link-zone{position:relative;display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-width:min(300px,88vw);padding:18px 28px}
+.form-link{position:relative;z-index:3;display:inline-flex;align-items:center;justify-content:center;min-width:220px;min-height:76px;padding:15px 44px;border:4px solid white;border-radius:999px;background:linear-gradient(145deg,#fffafd,#fff0f6);color:#c33372;font-size:clamp(1.5rem,5vw,2.2rem);font-weight:900;letter-spacing:.035em;text-decoration:none;box-shadow:0 9px #f2a5c5,0 17px 34px #a630631f;transition:.2s}
+.form-link:hover,.form-link:focus-visible{transform:translateY(-5px) scale(1.035);box-shadow:0 14px #f2a5c5,0 22px 38px #a6306338;outline:none}
+.pointer{position:absolute;z-index:1;color:#ec659c;font-size:clamp(32px,5vw,50px);line-height:1;text-shadow:0 3px white;animation:point 1.2s ease-in-out infinite;user-select:none}
+.p1{left:-5px;top:-15px;transform:rotate(35deg)}.p2{right:-5px;top:-15px;transform:rotate(145deg);animation-delay:.2s}.p3{left:-8px;bottom:-15px;transform:rotate(-35deg);animation-delay:.4s}.p4{right:-8px;bottom:-15px;transform:rotate(-145deg);animation-delay:.6s}.p5{left:50%;top:-43px;transform:translateX(-50%) rotate(90deg);animation-delay:.3s}.p6{left:50%;bottom:-43px;transform:translateX(-50%) rotate(-90deg);animation-delay:.5s}
+@keyframes point{0%,100%{translate:0 0;scale:1}50%{translate:0 6px;scale:1.12}}
+.falling{position:absolute;z-index:0;top:-100px;left:var(--x);pointer-events:none;user-select:none;animation:snowfall var(--duration) linear var(--delay) infinite;opacity:0}
+.heart{color:#ffffffe6;font-size:var(--size);filter:drop-shadow(0 3px 5px #c74b8020)}
+.cup{width:var(--cup-width,56px);height:76px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transform:rotate(var(--tilt,0deg));filter:drop-shadow(0 5px 5px #99376226)}
+.straw{width:5px;height:20px;border-radius:5px;background:#fff7fb;border:1px solid #b44c7740;transform:rotate(9deg);margin-bottom:-3px;margin-left:10px;z-index:1}
+.lid{width:48px;height:8px;border-radius:7px 7px 3px 3px;background:white;border:1px solid #ae4b7540;z-index:2}
+.body{width:43px;height:48px;border-radius:5px 5px 12px 12px;clip-path:polygon(0 0,100% 0,88% 100%,12% 100%);background:var(--drink,#d99a69);display:flex;align-items:center;justify-content:center;position:relative;box-shadow:inset 0 0 0 2px #ffffff52}
+.body:after{content:"●  ●";position:absolute;bottom:3px;color:#4b2b2aaf;font-size:8px;letter-spacing:2px}
+.brand{color:var(--brand-color,white);font-size:6px;line-height:1.05;font-weight:900;text-align:center;max-width:34px;overflow-wrap:anywhere;text-shadow:0 1px 2px #0002;transform:translateY(-3px)}
+.katinat{--drink:#9c6c54;--brand-color:#fff4df}.ngogia{--drink:#bd8151;--brand-color:#fff8e9}.starbucks{--drink:#e6f0df;--brand-color:#16734b}.dodo{--drink:#f4b8c9;--brand-color:#9d315d}.milktea{--drink:#d7a77e;--brand-color:#fff9f0}
+@keyframes snowfall{0%{transform:translate3d(0,-10vh,0) rotate(-8deg);opacity:0}8%{opacity:.92}50%{transform:translate3d(var(--drift),55vh,0) rotate(12deg)}92%{opacity:.85}100%{transform:translate3d(calc(var(--drift)*-.5),115vh,0) rotate(-10deg);opacity:0}}
+@media(max-width:480px){h1{margin-bottom:58px}.link-zone{padding:20px 12px}.form-link{min-width:205px;min-height:68px;padding:12px 34px}.cup{scale:.82}.p1,.p3{left:0}.p2,.p4{right:0}}
+@media(prefers-reduced-motion:reduce){.falling,.pointer{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style></head>
+<body><main class="scene" aria-label="Ủng hộ trà sữa cho Ánh"><div class="content"><h1>Ủng hộ trà sữa<br>cho Ánh</h1><div class="link-zone">
+<span class="pointer p1" aria-hidden="true">➜</span><span class="pointer p2" aria-hidden="true">➜</span><span class="pointer p3" aria-hidden="true">➜</span><span class="pointer p4" aria-hidden="true">➜</span><span class="pointer p5" aria-hidden="true">➜</span><span class="pointer p6" aria-hidden="true">➜</span>
+<a class="form-link" href="https://forms.gle/GncdCStmjz8ZSwNE8" target="_blank" rel="noopener noreferrer" aria-label="Ủng hộ - mở Google Forms">ỦNG HỘ</a></div></div></main>
+<script>
+const scene=document.querySelector('.scene'),brands=[{name:'KATINAT',cls:'katinat'},{name:'NGÔ GIA',cls:'ngogia'},{name:'STARBUCKS',cls:'starbucks'},{name:'ĐÔ ĐÔ',cls:'dodo'},{name:'MILK TEA',cls:'milktea'}],rand=(a,b)=>Math.random()*(b-a)+a;
+for(let i=0;i<25;i++){let e=document.createElement('span');e.className='falling heart';e.textContent=['♥','♡','❤'][Math.floor(Math.random()*3)];e.style.setProperty('--x',rand(1,99)+'%');e.style.setProperty('--size',rand(17,34)+'px');e.style.setProperty('--duration',rand(9,17)+'s');e.style.setProperty('--delay',-rand(0,18)+'s');e.style.setProperty('--drift',rand(-65,65)+'px');scene.appendChild(e)}
+for(let i=0;i<17;i++){let b=brands[i%brands.length],e=document.createElement('div');e.className='falling cup '+b.cls;e.style.setProperty('--x',rand(2,96)+'%');e.style.setProperty('--duration',rand(11,21)+'s');e.style.setProperty('--delay',-rand(0,22)+'s');e.style.setProperty('--drift',rand(-85,85)+'px');e.style.setProperty('--tilt',rand(-16,16)+'deg');e.style.setProperty('--cup-width',rand(48,62)+'px');e.innerHTML='<span class="straw"></span><span class="lid"></span><span class="body"><span class="brand"></span></span>';e.querySelector('.brand').textContent=b.name;scene.appendChild(e)}
+</script></body></html>
